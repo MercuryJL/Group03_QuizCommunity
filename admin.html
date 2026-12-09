@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Quiz Community</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+</head>
+<body>
+    <div class="ad-shell">
+        <nav class="ad-sidebar" aria-label="Admin">
+            <p class="ad-eyebrow">ADMIN</p>
+            <p class="ad-brand">Quiz Community</p>
+            <div class="ad-nav">
+                <button type="button" data-view="players">Players</button>
+                <button type="button" data-view="reports">Reports <span class="ad-count ad-count-bad" id="count_reports" hidden></span></button>
+                <button type="button" data-view="quizzes">Quizzes</button>
+                <button type="button" data-view="games">Live games <span class="ad-count" id="count_games" hidden></span></button>
+            </div>
+            <div class="ad-me">
+                <small>Signed in as</small>
+                <strong id="admin_name">admin</strong>
+                <button type="button" class="ad-textbtn ad-danger" id="admin_logout">Log out</button>
+            </div>
+        </nav>
+        <main class="ad-main" id="admin_main" aria-live="polite">
+            <p class="ad-muted">Loading...</p>
+        </main>
+    </div>
+    <div class="ad-toast" id="admin_toast" role="status" hidden></div>
+</body>
+</html>

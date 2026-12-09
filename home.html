@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f0f2f5">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quiz-flow.css">
+    <script src="report.js" defer></script>
+    <script src="home.js" defer></script>
+    <script src="quiz-folders.js" defer></script>
+    <script src="vendor/phaser.min.js" defer></script>
+    <script src="games/shared/quiz-stage.js" defer></script>
+    <script src="games/balloon-pop/balloon-pop.js" defer></script>
+    <script src="games/door-dash/door-dash.js" defer></script>
+    <script src="games/typing-defense/typing-defense.js" defer></script>
+    <script src="quiz-flow.js" defer></script>
+</head>
+<body>
+    <div id="home_container">
+        <main id="home_feed">
+            <header class="feed_header">
+                <div>
+                    <p class="feed_eyebrow">YOUR STUDY COMMUNITY</p>
+                    <h1>Public quiz folders</h1>
+                    <p>Discover folders shared by users across the community.</p>
+                </div>
+                <span class="feed_status">🌐 Public folders</span>
+            </header>
+
+            <section aria-labelledby="friend_folders_heading">
+                <div class="feed_section_heading">
+                    <h2 id="friend_folders_heading">Community folders</h2>
+                    <span>Folders shared publicly by users and friends</span>
+                </div>
+                <div id="friend_public_folders" class="friend_folder_grid" aria-live="polite"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="profile_container">
+        <!-- profile info/friends list -->
+        <main>
+            <!-- main profile section -->
+            <div id="profile_section">
+                <div id="cover_photo">
+                    <img id="cover_image" src="images/landscape_placeholder.jpg" alt="Cover photo">
+                    <label class="image_edit_control" for="cover_image_input">Change cover photo</label>
+                    <input id="cover_image_input" class="image_file_input" type="file" accept="image/*">
+                </div>
+
+                <div id="profile_header">
+                    <div id="profile_picture">
+                        <img id="profile_image" src="images/fb_pfp.jpg" alt="Profile picture">
+                        <label class="image_edit_control" for="profile_image_input">Change profile picture</label>
+                        <input id="profile_image_input" class="image_file_input" type="file" accept="image/*">
+                    </div>
+                    
+                    <div id="profile_info">
+                        <h1 id="profile_name">My Profile</h1>
+                        <p id="profile_bio">Your account and friends.</p>
+                    </div>
+                </div>
+                <p id="profile_photo_status" role="status" aria-live="polite"></p>
+                
+            </div>
+            <!-- friends list -->
+            <div id="friends_list_container">
+                <div class="friends_heading"><h2>Friends</h2><span id="friends_count">0 friends</span></div>
+                <form id="add_friend_form">
+                    <label for="friend_username">Add someone by username</label>
+                    <div class="friend_search_row"><input id="friend_username" type="search" maxlength="50" placeholder="Search username" autocomplete="off" required><button type="submit">Search</button></div>
+                </form>
+                <p id="friend_status" role="status" aria-live="polite"></p>
+                <ul id="friend_search_results" aria-label="User search results"></ul>
+                <div class="friend_pending_section">
+                    <h3>Pending requests</h3>
+                    <span id="pending_count">0 requests</span>
+                    <ul id="friend_pending_ulists" aria-label="Pending friend requests"></ul>
+                </div>
+                <ul id="friends_ulists" aria-label="Your friends"></ul>
+            </div>
+        <!-- quiz folders -->
+            <div>
+                <div id="quiz_folders_container">
+                    <div id="quiz_folders_header">
+                        <h2>Quiz Folders</h2>
+                        <label class="visually_hidden" for="quiz_folder_search">Search quiz folders</label>
+                        <input id="quiz_folder_search" type="search" placeholder="Search folders" autocomplete="off">
+                        <form id="add_quiz_folder_form">
+                            <label class="visually_hidden" for="new_quiz_folder_name">New folder name</label>
+                            <input id="new_quiz_folder_name" type="text" placeholder="Folder name" maxlength="40" required>
+                            <label class="folder_visibility_choice" for="new_quiz_folder_visibility">Visibility</label>
+                            <select id="new_quiz_folder_visibility" aria-label="New folder visibility">
+                                <option value="private" selected>Private</option>
+                                <option value="public">Public</option>
+                            </select>
+                            <button type="submit">Add Folder</button>
+                        </form>
+                    </div>
+                    <ul id="quiz_folders_ulists"></ul>
+                    <section id="folder_files_panel" aria-live="polite" hidden>
+                        <button id="close_folder_files" type="button" aria-label="Close folder files">×</button>
+                        <h3 id="folder_files_title">Folder files</h3>
+                        <ul id="folder_files_list"></ul>
+                    </section>
+                    <p id="quiz_folder_status" role="status"></p>
+                </div>
+            </div>
+        </main>
+        
+    </div>
+
+    <div id="addFile_container">
+        <main>
+            <p>File-based quiz creation is not available yet.</p>
+            <!-- solo or multiplayer section -->
+            <div id="solo_multiplayer_section">
+                <div>Solo</div>
+                <div>Multiplayer</div>  
+            </div>
+            
+            <!-- Game type section -->
+            <div id="game_type_section">
+                <div>Choose a game type:</div>
+                <!-- <ul>
+                    <li>Multiple Choice</li>
+                    <li>True/False</li>
+                    <li>Fill in the Blank</li>
+                </ul> -->
+                <input type="radio" id="multiple_choice" name="game_type" value="Multiple Choice">
+                <label for="multiple_choice">Multiple Choice</label><br>
+                <input type="radio" id="true_false" name="game_type" value="True or False">
+                <label for="true_false">True or False</label><br>
+                <input type="radio" id="fill_the_blank" name="game_type" value="Fill in the blank">
+                <label for="fill_the_blank">Fill in the blank</label>
+            </div>
+            <!-- choose a destination folder -->
+            <div id="choose_folder_section">
+                <label class="visually_hidden" for="game_folder">Choose a folder</label>
+                <select id="game_folder" name="game_folder">
+                    <option value="" selected disabled>Choose a folder</option>
+                    <option value="Math Quizzes">Math Quizzes</option>
+                    <option value="Science Quizzes">Science Quizzes</option>
+                    <option value="History Quizzes">History Quizzes</option>
+                    <option value="create_new">＋ Create a new folder</option>
+                </select>
+            </div>
+            <!-- create or generate a game ID -->
+            <div id="gameID_section">
+                <input type="text" id="gameID" name="gameID" placeholder="Create a Game ID">
+                <div>Or</div>
+                <div>Generate ID</div>
+                
+            </div>
+        </main>
+    </div>
+
+    <div id="settings_container">
+        <main id="settings_panel">
+            <header class="settings_header">
+                <p class="feed_eyebrow">MAKE IT YOURS</p>
+                <h1>Settings</h1>
+                <p>Choose how your study space looks and works.</p>
+            </header>
+
+            <section class="settings_group" aria-labelledby="appearance_heading">
+                <div class="settings_group_intro"><h2 id="appearance_heading">Appearance</h2><p>Pick a theme for your study space.</p></div>
+                <fieldset class="theme_choices">
+                    <legend class="visually_hidden">Color theme</legend>
+                    <label class="theme_choice"><input type="radio" name="theme_choice" value="dark"><span class="theme_swatch theme_swatch_dark" aria-hidden="true"></span><span><strong>Dark</strong><small>Easy on the eyes in low light</small></span></label>
+                    <label class="theme_choice"><input type="radio" name="theme_choice" value="light"><span class="theme_swatch theme_swatch_light" aria-hidden="true"></span><span><strong>Light</strong><small>A bright, clean workspace</small></span></label>
+                </fieldset>
+            </section>
+
+            <section class="settings_group" aria-labelledby="study_heading">
+                <div class="settings_group_intro"><h2 id="study_heading">Study preferences</h2><p>Set helpful defaults for your quizzes and folders.</p></div>
+                <label class="settings_row" for="default_folder_visibility"><span><strong>New folder visibility</strong><small>Choose who can see folders you create.</small></span><select id="default_folder_visibility"><option value="private">Private</option><option value="public">Public</option></select></label>
+                <label class="settings_row" for="reduce_motion"><span><strong>Reduce motion</strong><small>Limit animations across the website.</small></span><input id="reduce_motion" type="checkbox"></label>
+            </section>
+            <p id="settings_status" class="settings_status" role="status" aria-live="polite"></p>
+        </main>
+    </div>
+
+    
+    <dialog id="logout_confirmation" aria-labelledby="logout_confirmation_title">
+        <form method="dialog" class="logout_dialog_content">
+            <h2 id="logout_confirmation_title">Log out?</h2>
+            <p>Are you sure you want to log out of your account?</p>
+            <div class="logout_dialog_actions">
+                <button type="submit" value="cancel" class="logout_cancel">Stay logged in</button>
+                <button type="submit" value="confirm" class="logout_confirm">Log out</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="bottom_bar">
+        <div>Home</div>
+        <div>Profile</div>
+        <div>+</div>
+        <div>Settings</div>
+        <div>Logout</div>
+    </div>
+</body>
+</html>
