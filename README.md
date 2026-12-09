@@ -9,6 +9,8 @@ panel lets staff manage players, reports, quizzes and live games.
 - **Database and login:** Firebase Authentication (email and password) + Cloud Firestore
 - **Quiz writing:** Google Gemini API (optional; without a key the app uses built-in sample questions)
 
+Dev: Logdonio, Ducoy
+Documentation: Deseo, Andres, Rueda
 ---
 
 ## Contents
